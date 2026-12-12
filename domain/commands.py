@@ -1,5 +1,5 @@
 """Operating permissions and route names for the service."""
-from domain import clinic_classes, trial_channels, learner_impressions, trial_attendance, channel_predictors
+from domain import clinic_classes, trial_channels, learner_impressions, trial_attendance, channel_predictors, class_placement
 
 ALL = ('admin', 'operator', 'viewer')
 TEAM = ('admin', 'operator')
@@ -41,7 +41,16 @@ OPERATIONS = {
     'revisions-channel-policy': (channel_predictors.revisions, TEAM),
     'get-channel-policy': (channel_predictors.current, ALL),
     'recommend-class-trial-channel': (channel_predictors.evaluate, ALL),
+    'register-placement-fallback': (class_placement.register_fallback, TEAM),
+    'get-placement-fallback': (class_placement.fallback_status, ALL),
+    'tentative-class-placement': (class_placement.tentative, TEAM),
+    'get-class-placement': (class_placement.current, ALL),
+    'finalize-class-placement': (class_placement.finalize, TEAM),
+    'revisions-class-placement': (class_placement.revisions, TEAM),
 }
 
 # Mutable evidence, revocations and revisions must be checked on every request.
 NO_REPLAY = frozenset(OPERATIONS)
+
+# High-frequency placement queries run in a read transaction and write no audit event.
+READONLY = frozenset({'get-class-placement', 'get-placement-fallback'})

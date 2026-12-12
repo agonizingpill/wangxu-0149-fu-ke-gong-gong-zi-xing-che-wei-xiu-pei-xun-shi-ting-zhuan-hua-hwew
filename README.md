@@ -28,6 +28,8 @@ curl http://127.0.0.1:19908/health
 | 试听邀请匿名触点 | `mature-learning-impressions` | 按同学员和试听群次去重曝光，成熟详情点击才进入分母；跨群次保留不同观察。 |
 | 试听与报名盖戳 | `attribute-trial-enrollment` | 对每个成熟点击按同课程、学员和事件窗口连接试听与报名，最多记一个正式转化。 |
 | 试听建议模型版本 | `recommend-class-trial-channel` | 在实时招生条件内按成熟 CTR 和试听后报名概率进行排序，稀疏候选使用先验。 |
+| 小班补贴与邻班登记 | `register-placement-fallback` | 人数可能不足开班人数时，教务登记该班剩余小班补贴次数、可接收学员的邻班及其空座数。 |
+| 暂排与定班 | `tentative-class-placement`、`finalize-class-placement` | 按报名关门前签名的归因人数暂排上课地点：占住一次小班补贴留本馆，或在邻班按人头留座；凑齐人数定班后暂占如数退还，凭原班号重试不重复退还，仍可查到最初暂排地点。 |
 
 在线算法采用培训环节时点连接、曝光级聚类计数和 Beta 平滑。有效记录、修订证据和操作回执经 SQLite WAL 持久化；命令执行和审计提交在同一事务。接口可用相应 `get-*`、`browse-*` 和 `revisions-*` 命令复核旧值与修订来源。
 

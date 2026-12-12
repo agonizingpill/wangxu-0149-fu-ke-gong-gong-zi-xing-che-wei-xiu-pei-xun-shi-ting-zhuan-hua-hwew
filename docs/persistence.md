@@ -1,6 +1,6 @@
 # Persistent state
 
-SQLite uses WAL and foreign keys. Each successful command writes one runtime event inside the same transaction as its domain changes. The audit process appends a deterministic digest to its ordered event chain without storing request bodies.
+SQLite uses WAL and foreign keys. Each successful command writes one runtime event inside the same transaction as its domain changes. Read-only queries listed in `domain.commands.READONLY` run in a read transaction and write no event. The audit process appends a deterministic digest to its ordered event chain without storing request bodies.
 
 The storage process creates a consistent SQLite backup and checks its integrity before atomically replacing `latest.snapshot`. Copy it outside the active volume before removing the volume. Restore to a separate database while the service is stopped, open the copy and run `PRAGMA integrity_check` before switching the configured path.
 
