@@ -1,0 +1,180 @@
+{
+  "catalog": {
+    "clinic_classes": [
+      {
+        "code": "WHEEL-1",
+        "skill": "wheel",
+        "level": 1,
+        "starts": 920,
+        "cutoff": 860,
+        "capacity": 8,
+        "reserved": 4,
+        "room": "轮缘教学室"
+      }
+    ],
+    "trial_channels": [
+      {
+        "code": "CH-L",
+        "course": "WHEEL-1",
+        "surface": "display",
+        "audience": "adult",
+        "published": 600,
+        "pause_at": 850,
+        "version_note": "桌面轮缘试听课"
+      }
+    ],
+    "learner_impressions": [
+      {
+        "code": "IMP-01",
+        "channel": "CH-L",
+        "learner": "A-311",
+        "seen": 620,
+        "detail_at": 627,
+        "group_key": "session-W1",
+        "consent": 1,
+        "source_id": "poster-01"
+      },
+      {
+        "code": "IMP-NO",
+        "channel": "CH-L",
+        "learner": "A-312",
+        "seen": 621,
+        "detail_at": 0,
+        "group_key": "session-W1",
+        "consent": 1,
+        "source_id": "poster-02"
+      },
+      {
+        "code": "IMP-DUP",
+        "channel": "CH-L",
+        "learner": "A-311",
+        "seen": 622,
+        "detail_at": 628,
+        "group_key": "session-W1",
+        "consent": 1,
+        "source_id": "poster-03"
+      },
+      {
+        "code": "IMP-DIRTY",
+        "channel": "CH-L",
+        "learner": "A-313",
+        "seen": 625,
+        "detail_at": 620,
+        "group_key": "session-W1",
+        "consent": 1,
+        "source_id": "poster-04"
+      }
+    ],
+    "trial_attendance": [
+      {
+        "code": "ATT-01",
+        "impression": "IMP-01",
+        "course": "WHEEL-1",
+        "learner": "A-311",
+        "walkin_at": 636,
+        "signed_at": 658,
+        "event_tag": "W-BOOK-9",
+        "state": "signed"
+      },
+      {
+        "code": "ATT-DUP",
+        "impression": "IMP-01",
+        "course": "WHEEL-1",
+        "learner": "A-311",
+        "walkin_at": 642,
+        "signed_at": 661,
+        "event_tag": "W-BOOK-15",
+        "state": "signed"
+      },
+      {
+        "code": "ATT-WRONG",
+        "impression": "IMP-01",
+        "course": "WHEEL-1",
+        "learner": "A-312",
+        "walkin_at": 644,
+        "signed_at": 664,
+        "event_tag": "W-BOOK-17",
+        "state": "signed"
+      }
+    ],
+    "channel_predictors": [
+      {
+        "code": "MODEL-C",
+        "skill": "wheel",
+        "minimum_n": 2,
+        "click_alpha": 1,
+        "click_beta": 2,
+        "enroll_alpha": 1,
+        "enroll_beta": 2,
+        "window": 60,
+        "owner": "公开学习组"
+      }
+    ]
+  },
+  "steps": [
+    [
+      "核对邀请点击的成熟统计",
+      "mature-learning-impressions",
+      "viewer",
+      {
+        "channel": "CH-L",
+        "at": 800,
+        "lag": 60
+      },
+      {
+        "n": 2,
+        "clicks": 1
+      }
+    ],
+    [
+      "查看正式试听报名归因",
+      "attribute-trial-enrollment",
+      "viewer",
+      {
+        "channel": "CH-L",
+        "at": 800,
+        "lag": 60
+      },
+      {
+        "enrollments": 1
+      }
+    ],
+    [
+      "招生前台查可推送渠道",
+      "recommend-class-trial-channel",
+      "viewer",
+      {
+        "code": "MODEL-C",
+        "at": 800
+      },
+      {
+        "status": "can_promote"
+      }
+    ],
+    [
+      "教学台同步班级满额",
+      "revise-clinic-class",
+      "operator",
+      {
+        "code": "WHEEL-1",
+        "if_revision": 1,
+        "reserved": 8
+      },
+      {
+        "revision": 2
+      }
+    ],
+    [
+      "线上停止推荐入口",
+      "recommend-class-trial-channel",
+      "viewer",
+      {
+        "code": "MODEL-C",
+        "at": 800
+      },
+      {
+        "status": "no_open_classes"
+      }
+    ]
+  ]
+}
